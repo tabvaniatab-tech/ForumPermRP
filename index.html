@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пермь РП | PRP - Российский ролевой проект в Roblox</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Exo+2:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E40AF;
+            --secondary: #3B82F6;
+            --accent: #EF4444;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --gradient: linear-gradient(135deg, #1E40AF, #3B82F6);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 5px 0;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary);
+        }
+
+        .main-nav a.active {
+            color: var(--secondary);
+        }
+
+        .main-nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            z-index: 1;
+            padding: 10px 0;
+        }
+
+        .dropdown-content a {
+            color: var(--dark);
+            padding: 10px 20px;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background: #F1F5F9;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #E2E8F0;
+        }
+
+        /* Game Stats */
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Wiki */
+        .wiki-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .wiki-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .wiki-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .wiki-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .wiki-content {
+            padding: 25px;
+        }
+
+        /* News */
+        .news-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .news-item {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .news-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* Rules */
+        .rules-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .rules-category {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .rules-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .rules-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .rules-list li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Army Application */
+        .application-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .select-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        /* Chat */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chat-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #F8FAFC;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .message-user {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .message-time {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--dark);
+                flex-direction: column;
+                padding: 40px;
+                transition: var(--transition);
+            }
+            
+            .main-nav.active {
+                left: 0;
+            }
+            
+            .main-nav li {
+                margin: 0 0 30px 0;
+            }
+            
+            .dropdown-content {
+                position: static;
+                display: none;
+                background: rgba(255,255,255,0.1);
+                margin-top: 10px;
+            }
+            
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <div class="logo-icon">
+                    <i class="fas fa-city"></i>
+                </div>
+                <div class="logo-text">Пермь<span>РП</span></div>
+            </a>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul class="main-nav" id="mainNav">
+                    <li><a href="#" class="active" onclick="showPage('home'); return false;">Главная</a></li>
+                    <li><a href="#" onclick="showPage('game'); return false;">Игра</a></li>
+                    <li class="dropdown">
+                        <a href="#" onclick="showPage('wiki'); return false;">Wiki <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="showPage('wiki-laws'); return false;">Законы</a>
+                            <a href="#" onclick="showPage('wiki-factions'); return false;">Фракции</a>
+                            <a href="#" onclick="showPage('wiki-jobs'); return false;">Работы</a>
+                            <a href="#" onclick="showPage('wiki-vehicles'); return false;">Транспорт</a>
+                        </div>
+                    </li>
+                    <li><a href="#" onclick="showPage('news'); return false;">Новости</a></li>
+                    <li><a href="#" onclick="showPage('rules'); return false;">Правила проекта</a></li>
+                    <li><a href="#" onclick="showPage('army'); return false;">Заявка в армию</a></li>
+                    <li><a href="#" onclick="showPage('chat'); return false;">Чат <i class="fas fa-comment"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page-content active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Добро пожаловать в Пермь RP</h1>
+                    <p>Крупнейший российский ролевой проект в Roblox. Погрузитесь в реалистичную жизнь города Пермь с сотнями игроков, развитой экономикой и детализированными системами.</p>
+                    <a href="#" class="btn" onclick="showPage('game'); return false;">Начать играть</a>
+                    
+                    <div class="game-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">5,000+</div>
+                            <div>Активных игроков</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">200+</div>
+                            <div>Профессий</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div>Работа серверов</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div>Уникальных систем</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <section>
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Почему именно мы?</h2>
+                    </div>
+                    <div class="wiki-grid">
+                        <div class="wiki-card">
+                            <div class="wiki-image">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div class="wiki-content">
+                                <h3>Реалистичный город</h3>
+                                <p>Детализированная копия Перми с реальными районами и достопримечательностями</p>
+                            </div>
+                        </div>
+                        <div class="wiki-card">
+                            <div class="wiki-image">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="wiki-content">
+                                <h3>Правовая система</h3>
+                                <p>Полноценная система законов, судов, полиции и тюрем</p>
+                            </div>
+                        </div>
+                        <div class="wiki-card">
+                            <div class="wiki-image">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="wiki-content">
+                                <h3>Живая экономика</h3>
+                                <p>Динамичная экономическая система с бизнесом, налогами и банками</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Game Page -->
+        <section id="game-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Как начать играть</h2>
+                </div>
+                
+                <div class="wiki-grid">
+                    <div class="wiki-card">
+                        <div class="wiki-image" style="background: linear-gradient(45deg, var(--primary), var(--success));">
+                            <i class="fab fa-roblox"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Шаг 1: Roblox</h3>
+                            <p>Установите Roblox или запустите его через браузер. Требуется бесплатная регистрация.</p>
+                            <a href="https://www.roblox.com" target="_blank" class="btn" style="margin-top: 15px; display: inline-block;">Перейти в Roblox</a>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card">
+                        <div class="wiki-image" style="background: linear-gradient(45deg, var(--warning), var(--accent));">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Шаг 2: Найти игру</h3>
+                            <p>В поиске Roblox введите "Пермь RP" или "PRP". Выберите наш проект из результатов.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card">
+                        <div class="wiki-image" style="background: linear-gradient(45deg, var(--success), var(--primary));">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Шаг 3: Регистрация</h3>
+                            <p>В игре пройдите процедуру регистрации персонажа и выберите свою первую профессию.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 50px; text-align: center;">
+                    <h3 style="margin-bottom: 20px;">Требования к игре</h3>
+                    <div style="display: inline-block; background: white; padding: 30px; border-radius: 10px; box-shadow: var(--shadow);">
+                        <ul style="list-style: none; text-align: left;">
+                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Аккаунт Roblox</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Стабильное интернет-соединение</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Знание русского языка</li>
+                            <li style="margin-bottom: 15px;"><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Возраст от 13 лет</li>
+                            <li><i class="fas fa-check" style="color: var(--success); margin-right: 10px;"></i> Готовность соблюдать правила</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wiki Page -->
+        <section id="wiki-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>База знаний</h2>
+                    <p>Вся информация о проекте в одном месте</p>
+                </div>
+                
+                <div class="wiki-grid">
+                    <div class="wiki-card" onclick="showPage('wiki-laws')">
+                        <div class="wiki-image">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Законы и правила</h3>
+                            <p>Уголовный кодекс, административные нарушения и правовая система</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card" onclick="showPage('wiki-factions')">
+                        <div class="wiki-image">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Фракции и организации</h3>
+                            <p>Полиция, медицина, армия, государственные структуры</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card" onclick="showPage('wiki-jobs')">
+                        <div class="wiki-image">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Работы и профессии</h3>
+                            <p>Список доступных профессий и требования к ним</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card" onclick="showPage('wiki-vehicles')">
+                        <div class="wiki-image">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Транспорт и техника</h3>
+                            <p>Автомобили, мотоциклы, общественный транспорт</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card">
+                        <div class="wiki-image">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Недвижимость</h3>
+                            <p>Покупка, аренда и обустройство жилья</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wiki-card">
+                        <div class="wiki-image">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="wiki-content">
+                            <h3>Экономика</h3>
+                            <p>Банковская система, бизнес, налоги</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wiki Subpages -->
+        <section id="wiki-laws" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Правовая система</h2>
+                    <p>Законы и правила виртуального города</p>
+                </div>
+                
+                <div class="rules-categories">
+                    <div class="rules-category">
+                        <h3>Уголовный кодекс</h3>
+                        <ul class="rules-list">
+                            <li>Убийство - 25 лет</li>
+                            <li>Грабёж - 15 лет</li>
+                            <li>Вымогательство - 12 лет</li>
+                            <li>Незаконное хранение оружия - 10 лет</li>
+                            <li>Угон транспорта - 8 лет</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rules-category">
+                        <h3>Административные нарушения</h3>
+                        <ul class="rules-list">
+                            <li>Превышение скорости - 5,000 руб.</li>
+                            <li>Парковка в неположенном месте - 3,000 руб.</li>
+                            <li>Отказ от проверки документов - 7,000 руб.</li>
+                            <li>Нарушение общественного порядка - 4,000 руб.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Page -->
+        <section id="news-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Новости проекта</h2>
+                    <p>Следите за обновлениями и событиями</p>
+                </div>
+                
+                <div class="news-container">
+                    <div class="news-item">
+                        <div class="news-date">15 марта 2024</div>
+                        <h3>Обновление 2.5: Новая система бизнеса</h3>
+                        <p>Добавлена полностью переработанная система бизнеса. Теперь вы можете создавать компании, нанимать сотрудников и развивать свой бизнес в Перми.</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-date">10 марта 2024</div>
+                        <h3>Открытие нового района</h3>
+                        <p>Добавлен новый жилой район "Закамск" с 50+ зданиями, парком и торговым центром. Теперь у игроков больше возможностей для покупки недвижимости.</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-date">5 марта 2024</div>
+                        <h3>Набор в полицию</h3>
+                        <p>ГУ МВД объявляет набор новых сотрудников. Требования: возраст от 16 лет, знание правил проекта, активность от 4 часов в день.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rules Page -->
+        <section id="rules-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Правила проекта</h2>
+                    <p>Обязательные правила для всех игроков</p>
+                </div>
+                
+                <div class="rules-categories">
+                    <div class="rules-category">
+                        <h3>Основные правила</h3>
+                        <ul class="rules-list">
+                            <li>Уважайте других игроков</li>
+                            <li>Запрещён читерство и использование багов</li>
+                            <li>Запрещена реклама других проектов</li>
+                            <li>Соблюдайте ролевой отыгрыш</li>
+                            <li>Запрещён метагейминг</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rules-category">
+                        <h3>Правила для фракций</h3>
+                        <ul class="rules-list">
+                            <li>Соблюдайте дресс-код фракции</li>
+                            <li>Выполняйте обязанности согласно должности</li>
+                            <li>Запрещён абьюз полномочий</li>
+                            <li>Соблюдайте иерархию в фракции</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="rules-category">
+                        <h3>Наказания за нарушения</h3>
+                        <ul class="rules-list">
+                            <li>Первое нарушение - предупреждение</li>
+                            <li>Второе нарушение - бан на 3 дня</li>
+                            <li>Третье нарушение - бан на 7 дней</li>
+                            <li>Систематические нарушения - перманентный бан</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Army Application Page -->
+        <section id="army-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Заявка в армию</h2>
+                    <p>Подайте заявку на вступление в вооружённые силы</p>
+                </div>
+                
+                <div class="application-form">
+                    <form id="armyForm">
+                        <div class="form-group">
+                            <label for="applicant-name">Имя и фамилия в игре</label>
+                            <input type="text" id="applicant-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-age">Возраст</label>
+                            <input type="number" id="applicant-age" class="form-control" min="13" max="99" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-discord">Discord (username#0000)</label>
+                            <input type="text" id="applicant-discord" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-experience">Опыт в ролевых проектах</label>
+                            <select id="applicant-experience" class="select-control" required>
+                                <option value="">Выберите вариант</option>
+                                <option value="none">Нет опыта</option>
+                                <option value="little">Мало опыта (до 1 месяца)</option>
+                                <option value="medium">Средний опыт (1-6 месяцев)</option>
+                                <option value="high">Большой опыт (более 6 месяцев)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-branch">Предпочитаемое подразделение</label>
+                            <select id="applicant-branch" class="select-control" required>
+                                <option value="">Выберите подразделение</option>
+                                <option value="infantry">Пехота</option>
+                                <option value="armor">Танковые войска</option>
+                                <option value="aviation">Авиация</option>
+                                <option value="special">Спецназ</option>
+                                <option value="mp">Военная полиция</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="applicant-reason">Почему вы хотите вступить в армию?</label>
+                            <textarea id="applicant-reason" class="form-control" rows="4" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Page -->
+        <section id="chat-page" class="page-content">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Общий чат</h2>
+                    <p>Общайтесь с другими игроками проекта</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h3>Общий чат Пермь RP</h3>
+                        <p>Онлайн: <span id="online-count">127</span> игроков</p>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user">Admin_Ivan</span>
+                                <span class="message-time">10:45</span>
+                            </div>
+                            <div class="message-text">Добро пожаловать в общий чат! Соблюдайте правила и уважайте друг друга.</div>
+                        </div>
+                        
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user">Player_Alex</span>
+                                <span class="message-time">10:47</span>
+                            </div>
+                            <div class="message-text">Кто может помочь с регистрацией бизнеса?</div>
+                        </div>
+                        
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user">Police_Mike</span>
+                                <span class="message-time">10:48</span>
+                            </div>
+                            <div class="message-text">Полиция проводит набор! Пишите в ЛС для подробностей.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Введите сообщение...">
+                        <button class="btn" onclick="sendMessage()">Отправить</button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center; color: var(--gray);">
+                    <p><i class="fas fa-exclamation-triangle"></i> Чат модерируется администрацией. За нарушения - бан в чате.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Пермь RP | PRP</h3>
+                    <p>Крупнейший российский ролевой проект в Roblox с 2021 года.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home'); return false;">Главная</a></li>
+                        <li><a href="#" onclick="showPage('game'); return false;">Игра</a></li>
+                        <li><a href="#" onclick="showPage('wiki'); return false;">Wiki</a></li>
+                        <li><a href="#" onclick="showPage('news'); return false;">Новости</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Полезное</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('rules'); return false;">Правила проекта</a></li>
+                        <li><a href="#" onclick="showPage('army'); return false;">Заявка в армию</a></li>
+                        <li><a href="#" onclick="showPage('chat'); return false;">Чат</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <p>По вопросам сотрудничества и помощи:</p>
+                    <ul>
+                        <li>Discord: permrp.support</li>
+                        <li>Email: support@perm-rp.ru</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Пермь RP | PRP. Все права защищены. Roblox™ является торговой маркой Roblox Corporation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId + '-page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.main-nav a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the clicked link
+            event.target.classList.add('active');
+            
+            // Close mobile menu if open
+            if (window.innerWidth <= 992) {
+                const mainNav = document.getElementById('mainNav');
+                mainNav.classList.remove('active');
+                document.getElementById('menuToggle').innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            return false;
+        }
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            menuToggle.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Army Form Submission
+        const armyForm = document.getElementById('armyForm');
+        armyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Заявка успешно отправлена! Мы свяжемся с вами в Discord в течение 24 часов.');
+            armyForm.reset();
+        });
+
+        // Chat System
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message === '') return;
+            
+            const now = new Date();
+            const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                              now.getMinutes().toString().padStart(2, '0');
+            
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.innerHTML = `
+                <div class="message-header">
+                    <span class="message-user">Вы</span>
+                    <span class="message-time">${timeString}</span>
+                </div>
+                <div class="message-text">${message}</div>
+            `;
+            
+            chatMessages.appendChild(messageElement);
+            messageInput.value = '';
+            
+            // Auto-scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate response after 1-3 seconds
+            setTimeout(() => {
+                const responses = [
+                    'Привет! Как дела?',
+                    'Кто играет сейчас?',
+                    'Нужна помощь с квестом?',
+                    'Полиция работает отлично!',
+                    'Когда новое обновление?'
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                const randomUsers = ['Player_1', 'Helper_23', 'Veteran_77', 'Newbie_42', 'RP_Pro'];
+                const randomUser = randomUsers[Math.floor(Math.random() * randomUsers.length)];
+                
+                const responseTime = new Date();
+                const responseTimeString = responseTime.getHours().toString().padStart(2, '0') + ':' + 
+                                          responseTime.getMinutes().toString().padStart(2, '0');
+                
+                const responseElement = document.createElement('div');
+                responseElement.className = 'message';
+                responseElement.innerHTML = `
+                    <div class="message-header">
+                        <span class="message-user">${randomUser}</span>
+                        <span class="message-time">${responseTimeString}</span>
+                    </div>
+                    <div class="message-text">${randomResponse}</div>
+                `;
+                
+                chatMessages.appendChild(responseElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000 + Math.random() * 2000);
+        }
+        
+        // Enter key sends message
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Simulate online count updates
+        function updateOnlineCount() {
+            const onlineCount = document.getElementById('online-count');
+            const current = parseInt(onlineCount.textContent);
+            const change = Math.floor(Math.random() * 20) - 10;
+            const newCount = Math.max(100, current + change);
+            onlineCount.textContent = newCount;
+        }
+        
+        setInterval(updateOnlineCount, 30000);
+
+        // Initialize chat scroll
+        window.onload = () => {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+    </script>
+</body>
+</html>
